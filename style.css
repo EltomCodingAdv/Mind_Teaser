@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+body {
+    background-color: #fdf6e3; /* A warm, creamy background */
+    color: #654321; /* A deep, warm brown for text */
+    font-family: 'Patrick Hand', cursive; /* Apply the new font */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    background-color: #f5deb3; /* A soft, wheaty color */
+    padding: 2em;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 5px solid #d2b48c; /* A tan border */
+}
+
+header h1 {
+    color: #d2691e; /* A warm, chocolatey orange */
+}
+
+.welcome-message {
+    font-size: 1.2em;
+    margin-bottom: 2em;
+}
+
+nav h2 {
+    color: #d2691e;
+    margin-bottom: 1em;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0.5em 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    background-color: #d2691e;
+    padding: 0.5em 1em;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #b85d1a;
+}
+
+footer {
+    margin-top: 2em;
+    font-size: 0.8em;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1em;
+        border-width: 2px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    .welcome-message {
+        font-size: 1em;
+    }
+}
