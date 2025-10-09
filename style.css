@@ -1,0 +1,133 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #000;
+    color: #fff;
+}
+
+.home-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 90%;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.love-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: #ff4081;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.5rem;
+    transition: background-color 0.3s;
+}
+
+.love-button:hover {
+    background-color: #ff80ab;
+}
+
+.love-page {
+    background-color: #000;
+    overflow: hidden;
+    height: 100vh;
+}
+
+#word-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.floating-word {
+    position: absolute;
+    color: #fff;
+    font-size: 2rem;
+    animation: float 20s infinite linear;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(120vh) rotate(360deg);
+    }
+}
+
+#explosion-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.explosion {
+    position: relative;
+    text-align: center;
+    animation: explode 0.5s forwards;
+}
+
+.explosion-heart {
+    font-size: 10rem;
+    color: #ff4081;
+}
+
+.explosion .explosion-text {
+    font-size: 3rem;
+    color: #fff;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .love-button {
+        font-size: 1.2rem;
+        padding: 0.8rem 1.6rem;
+    }
+
+    .floating-word {
+        font-size: 1.5rem;
+    }
+
+    .explosion-heart {
+        font-size: 8rem;
+    }
+
+    .explosion-text {
+        font-size: 2rem;
+    }
+}
