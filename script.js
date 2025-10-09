@@ -29,7 +29,7 @@ if (wordContainer) {
 const explosionContainer = document.getElementById('explosion-container');
 const lovePageBody = document.querySelector('.love-page');
 
-function createExplosion() {
+function createExplosion(event) {
     const randomWord = words[Math.floor(Math.random() * words.length)];
 
     explosionContainer.innerHTML = `
@@ -45,9 +45,39 @@ function createExplosion() {
         explosionContainer.style.display = 'none';
         explosionContainer.innerHTML = '';
     }, 1000); // Hide after 1 second
+
+    if (window.tsParticles && event) {
+        const clickX = event.clientX;
+        const clickY = event.clientY;
+
+        tsParticles.load("fireworks-canvas", {
+            preset: "fireworks",
+            fullScreen: {
+                zIndex: 101 // Place it on top of other content temporarily
+            },
+            emitters: [{
+                position: {
+                    x: (clickX / window.innerWidth) * 100,
+                    y: (clickY / window.innerHeight) * 100
+                },
+                rate: {
+                    quantity: 5,
+                    delay: 0.1
+                },
+                life: {
+                    count: 1,
+                    duration: 0.2,
+                    delay: 0.2
+                }
+            }]
+        });
+    }
 }
 
 if (lovePageBody) {
     lovePageBody.addEventListener('click', createExplosion);
-    lovePageBody.addEventListener('touchstart', createExplosion);
+    lovePageBody.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        createExplosion(e.touches[0]);
+    });
 }

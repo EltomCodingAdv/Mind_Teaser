@@ -75,7 +75,7 @@ h1 {
     display: none;
     justify-content: center;
     align-items: center;
-    z-index: 100;
+    z-index: 102;
 }
 
 .explosion {
@@ -107,6 +107,15 @@ h1 {
         transform: scale(1);
         opacity: 1;
     }
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Place it behind other content */
 }
 
 @media (max-width: 768px) {
